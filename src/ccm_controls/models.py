@@ -205,7 +205,7 @@ class ResourceDocument(StrictModel):
 
     resource_id: StableId
     resource_kind: StableId
-    attributes: dict[str, Any]
+    attributes: dict[str, Any] = Field(json_schema_extra={"additionalProperties": True})
 
     @field_validator("attributes")
     @classmethod
