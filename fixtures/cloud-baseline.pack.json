@@ -1,0 +1,66 @@
+{
+  "content_hash": "sha256:60ff0d5c8e54862001bdd98b194a419dbdaadfd568f395641adbcda78771b952",
+  "controls": [
+    {
+      "assertion": {
+        "children": [],
+        "kind": "equals",
+        "path": "mfa_enabled",
+        "value": true,
+        "values": []
+      },
+      "control_id": "identity_mfa_required",
+      "control_version": "1.0.0",
+      "intent": "Ensure identities in the supplied scope report enabled MFA.",
+      "lifecycle": "enabled",
+      "mappings": [
+        {
+          "external_control_id": "PR.AA-01",
+          "framework_id": "nist_csf",
+          "framework_version": "2.0",
+          "license_reference": null,
+          "relation": "supports",
+          "reviewed_at": "2026-08-21T17:42:00Z",
+          "reviewed_by": "security_engineering",
+          "source_reference": "https://www.nist.gov/cyberframework"
+        }
+      ],
+      "remediation_sla_days": 14,
+      "resource_kind": "cloud_identity",
+      "schema_version": "ccm.controls/v1",
+      "selector": {
+        "children": [],
+        "kind": "equals",
+        "path": "provider",
+        "value": "aws",
+        "values": []
+      },
+      "severity": "high",
+      "title": "Require multi-factor authentication for identities"
+    },
+    {
+      "assertion": {
+        "children": [],
+        "kind": "equals",
+        "path": "encryption_at_rest",
+        "value": true,
+        "values": []
+      },
+      "control_id": "storage_encryption_required",
+      "control_version": "1.0.0",
+      "intent": "Ensure supplied storage resources report encryption at rest enabled.",
+      "lifecycle": "enabled",
+      "mappings": [],
+      "remediation_sla_days": 14,
+      "resource_kind": "cloud_storage",
+      "schema_version": "ccm.controls/v1",
+      "selector": null,
+      "severity": "high",
+      "title": "Require encryption at rest for storage resources"
+    }
+  ],
+  "pack_id": "cloud_baseline",
+  "pack_version": "1.0.0",
+  "schema_version": "ccm.controls/v1",
+  "title": "Cloud baseline technical controls"
+}

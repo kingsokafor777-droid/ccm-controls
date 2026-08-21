@@ -1,0 +1,321 @@
+{
+  "$defs": {
+    "Lifecycle": {
+      "enum": [
+        "enabled",
+        "deprecated"
+      ],
+      "title": "Lifecycle",
+      "type": "string"
+    },
+    "MappingProvenance": {
+      "additionalProperties": false,
+      "description": "Reviewed mapping metadata; public packs never contain copied framework text.",
+      "properties": {
+        "external_control_id": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "External Control Id",
+          "type": "string"
+        },
+        "framework_id": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "framework_version": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Framework Version",
+          "type": "string"
+        },
+        "license_reference": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License Reference"
+        },
+        "relation": {
+          "$ref": "#/$defs/MappingRelation"
+        },
+        "reviewed_at": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Reviewed By",
+          "type": "string"
+        },
+        "source_reference": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "framework_id",
+        "framework_version",
+        "external_control_id",
+        "relation",
+        "source_reference",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "title": "MappingProvenance",
+      "type": "object"
+    },
+    "MappingRelation": {
+      "enum": [
+        "supports",
+        "partial",
+        "informative"
+      ],
+      "title": "MappingRelation",
+      "type": "string"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "description": "Closed, recursive predicate vocabulary with no executable code surface.",
+      "properties": {
+        "children": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Predicate"
+          },
+          "title": "Children",
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/PredicateKind"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "values": {
+          "default": [],
+          "items": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    },
+    "PredicateKind": {
+      "enum": [
+        "all",
+        "any",
+        "not",
+        "equals",
+        "not_equals",
+        "exists",
+        "in"
+      ],
+      "title": "PredicateKind",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "TechnicalControl": {
+      "additionalProperties": false,
+      "description": "One versioned technical rule in a control pack.",
+      "properties": {
+        "assertion": {
+          "$ref": "#/$defs/Predicate"
+        },
+        "control_id": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Control Id",
+          "type": "string"
+        },
+        "control_version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$",
+          "title": "Control Version",
+          "type": "string"
+        },
+        "intent": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Intent",
+          "type": "string"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/Lifecycle",
+          "default": "enabled"
+        },
+        "mappings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MappingProvenance"
+          },
+          "title": "Mappings",
+          "type": "array"
+        },
+        "remediation_sla_days": {
+          "maximum": 3650,
+          "minimum": 1,
+          "title": "Remediation Sla Days",
+          "type": "integer"
+        },
+        "resource_kind": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Resource Kind",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "ccm.controls/v1",
+          "default": "ccm.controls/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Predicate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "title": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "control_id",
+        "control_version",
+        "title",
+        "intent",
+        "resource_kind",
+        "assertion",
+        "severity",
+        "remediation_sla_days"
+      ],
+      "title": "TechnicalControl",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Versioned collection of unique controls with a self-excluding integrity hash.",
+  "properties": {
+    "content_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Content Hash"
+    },
+    "controls": {
+      "items": {
+        "$ref": "#/$defs/TechnicalControl"
+      },
+      "title": "Controls",
+      "type": "array"
+    },
+    "pack_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Pack Id",
+      "type": "string"
+    },
+    "pack_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$",
+      "title": "Pack Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ccm.controls/v1",
+      "default": "ccm.controls/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "pack_id",
+    "pack_version",
+    "title",
+    "controls"
+  ],
+  "title": "ControlPack",
+  "type": "object"
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "attributes": {
+      "mfa_enabled": true,
+      "provider": "aws"
+    },
+    "resource_id": "identity_alice",
+    "resource_kind": "cloud_identity"
+  },
+  {
+    "attributes": {
+      "mfa_enabled": false,
+      "provider": "aws"
+    },
+    "resource_id": "identity_bob",
+    "resource_kind": "cloud_identity"
+  },
+  {
+    "attributes": {
+      "mfa_enabled": false,
+      "provider": "azure"
+    },
+    "resource_id": "identity_carla",
+    "resource_kind": "cloud_identity"
+  },
+  {
+    "attributes": {
+      "encryption_at_rest": false
+    },
+    "resource_id": "storage_public_assets",
+    "resource_kind": "cloud_storage"
+  }
+]

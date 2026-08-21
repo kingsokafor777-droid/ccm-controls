@@ -1,0 +1,135 @@
+{
+  "$defs": {
+    "FailureDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "predicate_hash": {
+          "title": "Predicate Hash",
+          "type": "string"
+        },
+        "reason_code": {
+          "const": "assertion_failed",
+          "default": "assertion_failed",
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "resource_id": {
+          "pattern": "^[a-z][a-z0-9_]{1,63}$",
+          "title": "Resource Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_id",
+        "predicate_hash"
+      ],
+      "title": "FailureDetail",
+      "type": "object"
+    },
+    "ResultStatus": {
+      "enum": [
+        "pass",
+        "fail",
+        "partial",
+        "not_assessed"
+      ],
+      "title": "ResultStatus",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Coverage-aware output from a pure technical-control evaluation.",
+  "properties": {
+    "control_hash": {
+      "title": "Control Hash",
+      "type": "string"
+    },
+    "control_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Control Id",
+      "type": "string"
+    },
+    "control_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$",
+      "title": "Control Version",
+      "type": "string"
+    },
+    "failing_resource_count": {
+      "minimum": 0,
+      "title": "Failing Resource Count",
+      "type": "integer"
+    },
+    "failures": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FailureDetail"
+      },
+      "title": "Failures",
+      "type": "array"
+    },
+    "passing_resource_count": {
+      "minimum": 0,
+      "title": "Passing Resource Count",
+      "type": "integer"
+    },
+    "remediation_sla_days": {
+      "maximum": 3650,
+      "minimum": 1,
+      "title": "Remediation Sla Days",
+      "type": "integer"
+    },
+    "result_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Result Hash"
+    },
+    "schema_version": {
+      "const": "ccm.controls/v1",
+      "default": "ccm.controls/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "selected_resource_count": {
+      "minimum": 0,
+      "title": "Selected Resource Count",
+      "type": "integer"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "status": {
+      "$ref": "#/$defs/ResultStatus"
+    }
+  },
+  "required": [
+    "control_id",
+    "control_version",
+    "control_hash",
+    "status",
+    "severity",
+    "remediation_sla_days",
+    "selected_resource_count",
+    "passing_resource_count",
+    "failing_resource_count"
+  ],
+  "title": "ControlResult",
+  "type": "object"
+}

@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "description": "Caller-supplied resource view; no cloud-SDK or provider object is accepted.",
+  "properties": {
+    "attributes": {
+      "additionalProperties": true,
+      "title": "Attributes",
+      "type": "object"
+    },
+    "resource_id": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Resource Id",
+      "type": "string"
+    },
+    "resource_kind": {
+      "pattern": "^[a-z][a-z0-9_]{1,63}$",
+      "title": "Resource Kind",
+      "type": "string"
+    }
+  },
+  "required": [
+    "resource_id",
+    "resource_kind",
+    "attributes"
+  ],
+  "title": "ResourceDocument",
+  "type": "object"
+}
